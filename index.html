@@ -23,8 +23,8 @@
    =========================================== */
 :root{
   --paper:#E9E5DB; --paper-deep:#DCD6C4; --sheet:#F3F0E8;
-  --sun:#F1EE2E; --sun-soft:#F8F39B; --haze:#F0DA7C;
-  --ink:#1B2566; --ink-soft:rgba(27,37,102,.2); --ember:#E26B4A;
+  --lav:#b9a7ff; --lav-ink:#6b4fd8; --lav-tint:rgba(185,167,255,.32);
+  --ink:#1B2566; --ink-soft:rgba(27,37,102,.2);
   --serif:"Instrument Serif", Georgia, serif;
   --label:"Archivo", "Helvetica Neue", sans-serif;
   --body:"Plex Sans", "Segoe UI", sans-serif;
@@ -61,7 +61,6 @@ body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased
 .slide{color:var(--ink);transition:opacity .45s ease, visibility 0s linear .45s}
 .slide.active{transition:opacity .55s ease, visibility 0s}
 .slide > *{position:absolute}
-canvas#field{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none;pointer-events:none}
 
 /* type roles */
 .serif{font-family:var(--serif);font-weight:400}
@@ -79,31 +78,22 @@ em,.it{font-style:italic}
 .band{left:var(--edge);right:var(--edge);top:52px;display:flex;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--ink)}
 
 /* verdict: label + hairline + serif statement */
-.verdict .vl{display:flex;align-items:center;gap:22px;margin-bottom:18px}
-.verdict .vl::after{content:"";height:1px;width:140px;background:var(--ink)}
+.verdict .vl{display:flex;align-items:center;gap:22px;margin-bottom:18px;color:var(--lav-ink)}
+.verdict .vl::after{content:"";height:1px;width:140px;background:var(--lav-ink)}
 .verdict .v{font-family:var(--serif);font-size:136px;line-height:.92;letter-spacing:-.018em}
 
-/* ===========================================
-   ATMOSPHERE: sun and ember blooms, yellow panels
-   =========================================== */
-.atmo{inset:0;pointer-events:none}
-.bloom{position:absolute;border-radius:50%;pointer-events:none}
-.sun{background:radial-gradient(circle at 50% 50%,rgba(241,238,46,.95) 0,rgba(241,238,46,.6) 34%,rgba(240,218,124,.22) 58%,rgba(233,229,219,0) 72%)}
-.sun.soft{background:radial-gradient(circle at 50% 50%,rgba(241,238,46,.7) 0,rgba(248,243,155,.45) 34%,rgba(240,218,124,.16) 58%,rgba(233,229,219,0) 72%)}
-.ember{background:radial-gradient(circle at 50% 50%,rgba(226,107,74,.2) 0,rgba(226,107,74,.1) 38%,rgba(233,229,219,0) 70%)}
-.panel{position:absolute;background:var(--sun)}
-.tile{position:absolute;background:var(--sun);opacity:.45}
 
 /* ===========================================
    PERSISTENT CHROME: footer band (speaker + page number)
    =========================================== */
-.foot{position:absolute;left:var(--edge);right:var(--edge);bottom:0;height:84px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
-.foot #count{font-family:var(--mono);font-size:26px;letter-spacing:.08em;opacity:.75}
-.hint{position:absolute;left:0;right:0;text-align:center;bottom:26px;font-family:var(--mono);font-size:26px;opacity:.55;z-index:6;transition:opacity 1s}
+.foot{position:absolute;right:56px;bottom:34px;z-index:5;pointer-events:none}
+.foot #count{font-family:var(--mono);font-size:26px;letter-spacing:.08em;opacity:.45}
+.hint{position:absolute;left:0;right:0;text-align:center;bottom:34px;font-family:var(--mono);font-size:26px;opacity:.55;z-index:6;transition:opacity 1s}
 button.nav{position:fixed;top:0;bottom:0;width:18vw;background:none;border:0;cursor:pointer;z-index:4}
 button.nav.prev{left:0;cursor:w-resize}
 button.nav.next{right:0;cursor:e-resize}
-button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
+button.nav{outline:none}
+body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offset:-8px}
 
 /* entrance motion (one orchestrated reveal per slide) */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1)}
@@ -136,12 +126,16 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
    =========================================== */
 .s-thesis h2{left:var(--edge);top:176px;font-size:124px;line-height:.98}
 .s-thesis h2 em{font-style:italic}
-.road{left:var(--edge);right:var(--edge);top:560px}
-.road .parts{display:grid;grid-template-columns:691px 1037px;padding-bottom:14px}
-#band{display:block;width:1728px;height:110px;margin:6px 0 0}
-.stops{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
-.stops li{font-size:40px;line-height:1.15;padding:18px 24px 0 0}
-.stops b{display:block;font-family:var(--serif);font-weight:400;font-size:96px;line-height:.9;margin-bottom:8px}
+.road{left:var(--edge);right:var(--edge);top:520px;display:grid;grid-template-columns:2fr 3fr;border-top:1px solid var(--ink);padding-top:40px}
+.road .gname{font-family:var(--serif);font-style:italic;font-size:64px;line-height:1;color:var(--lav-ink);margin-bottom:34px}
+.road ol{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:40px}
+.road li{font-size:40px;line-height:1.15}
+.road li b{display:block;font-family:var(--serif);font-weight:400;font-size:150px;line-height:.8;letter-spacing:-.03em;margin-bottom:18px}
+.road .grp.m{padding-left:56px;border-left:1px solid var(--ink-soft)}
+/* gentle fade only, no movement */
+.fd{opacity:0;transition:opacity 1.2s ease}
+.slide.active .fd{opacity:1}
+.slide.active .road.fd{transition-delay:.35s}
 
 /* ===========================================
    SLIDE 4: Q1, image on a yellow panel
@@ -155,6 +149,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .s-q1 .pcap i{font-family:var(--serif);font-size:34px}
 .s-q1 .band{left:900px}
 .s-q1 h2{left:900px;top:170px;font-size:132px}
+.sides.s7{left:var(--edge);top:350px}
 .sides{left:900px;right:var(--edge);top:360px;display:grid;grid-template-columns:150px 1fr;column-gap:30px}
 .sides dt{font-family:var(--serif);font-style:italic;font-size:96px;line-height:.8;padding-top:22px;border-top:1px solid var(--ink)}
 .sides dd{border-top:1px solid var(--ink);padding:24px 0 28px}
@@ -190,7 +185,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .wall figcaption{font-family:var(--serif);font-size:100px;line-height:1;text-align:center;margin-top:34px}
 .wall figure.reveal-ai figcaption::after{content:" was AI";font-style:italic}
 .wall figure.reveal-human figcaption::after{content:" was human";font-style:italic}
-.wall figure[class*="reveal"] figcaption{background:linear-gradient(transparent 58%,var(--sun) 58%,var(--sun) 92%,transparent 92%);width:fit-content;margin-left:auto;margin-right:auto;padding:0 14px}
+.wall figure[class*="reveal"] figcaption{background:linear-gradient(transparent 58%,var(--lav) 58%,var(--lav) 92%,transparent 92%);width:fit-content;margin-left:auto;margin-right:auto;padding:0 14px}
 
 /* ===========================================
    SLIDE 7: Q2, Yes / No ledger
@@ -208,7 +203,12 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
    =========================================== */
 .s-q2v .verdict{left:var(--edge);top:120px}
 .s-q2v .verdict .v{font-size:146px}
-.turn{left:var(--edge);right:var(--edge);bottom:140px;display:flex;justify-content:space-between;align-items:end}
+.gesture{left:0;top:0;width:1920px;height:1080px;max-width:none;max-height:none;pointer-events:none}
+.gesture .line{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.s-q2v.active .gesture .line{animation:draw 3.2s cubic-bezier(.45,.05,.25,1) .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.gesture .line{stroke-dashoffset:0;animation:none!important}}
+.turn{left:var(--edge);right:var(--edge);bottom:120px;display:flex;justify-content:space-between;align-items:end}
 .turn .t{font-family:var(--serif);font-size:104px;line-height:1}
 .turn .t .lab{display:block;margin-bottom:14px}
 .turn .b{text-align:right}
@@ -220,12 +220,12 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .s-face .txt{left:var(--edge);top:330px;width:1000px}
 .s-face .txt p{margin-bottom:26px}
 .s-face .txt b{font-weight:600}
-.law{margin-top:34px;background:var(--sun);padding:26px 34px 30px;font-size:38px;line-height:1.3;width:fit-content;max-width:960px}
+.law{margin-top:34px;background:var(--lav-tint);padding:26px 34px 30px;font-size:38px;line-height:1.3;width:fit-content;max-width:960px}
 .facebox{left:1220px;top:170px;width:620px;height:780px}
 .facebox svg{width:620px;height:780px;display:block}
 .facebox .f{stroke:var(--ink);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .facebox .br{stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:square}
-.tag{position:absolute;left:52px;top:40px;display:grid;background:var(--sun);border:1px solid var(--ink);font-family:var(--label);font-weight:600;font-size:34px;letter-spacing:.08em;padding:10px 22px 12px}
+.tag{position:absolute;left:52px;top:40px;display:grid;background:var(--lav);border:1px solid var(--ink);font-family:var(--label);font-weight:600;font-size:34px;letter-spacing:.08em;padding:10px 22px 12px}
 .tag span{grid-area:1/1;opacity:0;transition:opacity .5s}
 .tag span.cur{opacity:1}
 
@@ -240,7 +240,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .pair .vs{font-family:var(--serif);font-style:italic;font-size:64px;align-self:center;margin-top:-100px}
 .waffle{display:grid;grid-template-columns:repeat(10,19px);grid-auto-rows:19px;gap:4px}
 .waffle i{display:block;border:1px solid var(--ink-soft);transition:background .25s, border-color .25s}
-.waffle i.f{background:var(--sun);border-color:var(--ink)}
+.waffle i.f{background:var(--lav);border-color:var(--lav-ink)}
 .waffle.lo i.f{background:var(--ink);border-color:var(--ink)}
 .big{font-family:var(--serif);font-size:150px;line-height:.86;letter-spacing:-.035em;margin-top:16px}
 .grp p{font-size:38px;margin-top:14px;max-width:30ch}
@@ -255,8 +255,8 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .room text{font-family:var(--body);fill:var(--ink)}
 .s-room.active .paper-in{animation:pin 4.4s ease-in-out infinite}
 .s-room.active .paper-out{animation:pout 4.4s ease-in-out infinite}
-@keyframes pin{0%{transform:translateX(-90px);opacity:0}12%{opacity:1}45%{transform:translateX(0);opacity:1}55%,100%{opacity:0;transform:translateX(0)}}
-@keyframes pout{0%,50%{transform:translateX(0);opacity:0}60%{opacity:1}92%{transform:translateX(90px);opacity:1}100%{opacity:0;transform:translateX(90px)}}
+@keyframes pin{0%{transform:translateX(-50px);opacity:0}12%{opacity:1}45%{transform:translateX(0);opacity:1}55%,100%{opacity:0;transform:translateX(0)}}
+@keyframes pout{0%,50%{transform:translateX(0);opacity:0}60%{opacity:1}92%{transform:translateX(50px);opacity:1}100%{opacity:0;transform:translateX(50px)}}
 .s-room .txt{left:1020px;right:var(--edge);top:170px}
 .s-room h3{font-size:116px;margin-bottom:28px}
 .s-room p{margin-bottom:22px}
@@ -270,13 +270,9 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .s-for h2{left:var(--edge);top:160px;width:980px}
 .s-for ul{left:var(--edge);top:470px;width:960px}
 .s-for li{font-size:39px;line-height:1.3;padding:20px 0 22px;border-top:1px solid var(--ink-soft)}
-.term{left:1140px;top:150px;width:700px;height:780px;background:var(--sheet);border:1px solid var(--ink);padding:24px 70px;font-family:var(--mono);font-size:29px;line-height:48px;white-space:pre-wrap;
-  background-image:repeating-linear-gradient(180deg,rgba(248,243,155,.85) 0 96px,transparent 96px 192px);background-position:0 72px}
-.term::before,.term::after{content:"";position:absolute;top:0;bottom:0;width:44px;background:radial-gradient(circle at 22px 24px,var(--paper) 8px,transparent 9px) 0 0/44px 48px repeat-y}
-.term::before{left:0;border-right:1px dashed var(--ink-soft)}
-.term::after{right:0;border-left:1px dashed var(--ink-soft)}
-.term .lab{line-height:48px;font-size:26px}
-.term .cur{display:inline-block;width:18px;height:32px;background:var(--ink);vertical-align:-6px;animation:blink 1s steps(1) infinite}
+.term{left:1140px;top:150px;width:700px;height:780px;background:#11152b;color:#9fe3b0;padding:40px 48px;font-family:var(--mono);font-size:29px;line-height:46px;white-space:pre-wrap}
+.term .lab{color:#e9e5db;opacity:.6;line-height:46px;font-size:26px;margin-bottom:18px}
+.term .cur{display:inline-block;width:18px;height:32px;background:#9fe3b0;vertical-align:-6px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 
 /* ===========================================
@@ -289,7 +285,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .s-against .verdict .v{font-size:112px}
 .chat{left:1220px;top:170px;width:620px;background:var(--sheet);border:1px solid var(--ink);padding:36px 40px 34px}
 .chat img{width:100%;display:block}
-.chat .me{margin-left:auto;background:var(--sun);border:1px solid var(--ink);padding:14px 22px;font-size:32px;width:fit-content;margin-bottom:28px}
+.chat .me{margin-left:auto;background:var(--lav);border:1px solid var(--lav-ink);padding:14px 22px;font-size:32px;width:fit-content;margin-bottom:28px}
 .chat .who{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--ink-soft)}
 .chat .ai p{font-size:31px;line-height:1.38;margin-bottom:14px}
 .chat .ai p:last-child{margin-bottom:0}
@@ -301,8 +297,8 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .phone::before{content:"";position:absolute;top:30px;left:50%;width:120px;height:12px;margin-left:-60px;background:var(--ink)}
 .phone .name{text-align:center;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--ink-soft)}
 .bub{max-width:86%;padding:14px 22px;font-size:30px;line-height:1.3;margin-bottom:16px;opacity:0;transform:translateY(12px);width:fit-content}
-.bub.u{margin-left:auto;background:var(--sun);border:1px solid var(--ink)}
-.bub.c{background:var(--paper-deep)}
+.bub.u{margin-left:auto;background:var(--ink);color:var(--paper)}
+.bub.c{background:var(--lav)}
 .bub.cold{background:transparent;border:1px dashed var(--ink)}
 .s-comp.active .bub{animation:pop .5s ease forwards}
 .s-comp.active .bub:nth-child(2){animation-delay:.6s}.s-comp.active .bub:nth-child(3){animation-delay:1.4s}
@@ -326,7 +322,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 .setting{left:var(--edge);top:340px;width:640px;background:var(--sheet);border:1px solid var(--ink);padding:22px 38px 8px}
 .setting .lab{padding-bottom:16px}
 .setting .row{display:flex;justify-content:space-between;align-items:center;font-size:46px;padding:16px 0;border-top:1px solid var(--ink-soft)}
-.sw{width:124px;height:64px;background:var(--sun);border:1px solid var(--ink);position:relative;cursor:pointer;transition:background .3s;flex:none}
+.sw{width:124px;height:64px;background:var(--lav);border:1px solid var(--ink);position:relative;cursor:pointer;transition:background .3s;flex:none}
 .sw::after{content:"";position:absolute;top:7px;left:66px;width:48px;height:48px;background:var(--ink);transition:left .3s cubic-bezier(.4,1.4,.5,1)}
 .sw[aria-checked="false"]{background:transparent}
 .sw[aria-checked="false"]::after{left:8px}
@@ -376,21 +372,16 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 
 <div class="deck-viewport">
 <main class="deck-stage" id="deckStage">
-<canvas id="field" aria-hidden="true"></canvas>
 
 <!-- ============ 1: COVER ============ -->
-<section class="slide s-title" data-mode="0" data-dim="1" data-speaker="1" aria-label="Title">
-  <div class="atmo"><div class="bloom sun" style="left:880px;top:-330px;width:1300px;height:1300px"></div><div class="bloom ember" style="left:-260px;top:620px;width:760px;height:760px"></div>
-    <div class="tile" style="left:1488px;top:600px;width:240px;height:280px"></div><div class="tile" style="left:1728px;top:880px;width:192px;height:120px;opacity:.3"></div></div>
-  <div class="band rv"><span class="lab">Part one: art</span><span class="lab">Part two: the mind</span></div>
+<section class="slide s-title" data-speaker="1" aria-label="Title">
   <div class="t1 rv d1" data-z>AI is Artifact</div>
   <div class="t2 rv d2" data-z>Emotion is Art</div>
   <div class="sub rv d4" data-z>Can a machine create, understand, or love?</div>
 </section>
 
 <!-- ============ 2: HOOK ============ -->
-<section class="slide s-hook" data-mode="0" data-dim=".32" data-speaker="1" aria-label="Hook">
-  <div class="atmo"><div class="bloom sun soft" style="left:1120px;top:-420px;width:1100px;height:1100px"></div><div class="bloom ember" style="left:-200px;top:700px;width:640px;height:640px"></div></div>
+<section class="slide s-hook" data-speaker="1" aria-label="Hook">
   <h2 class="rv" data-z>Has something ever moved you before you knew <em>who made it?</em></h2>
   <div class="dict rv d2" data-z>
     <div class="entry">
@@ -407,28 +398,24 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 3: THESIS + ROADMAP ============ -->
-<section class="slide s-thesis" data-mode="0" data-dim=".32" data-speaker="1" aria-label="Thesis">
-  <div class="atmo"><div class="bloom sun soft" style="left:-300px;top:-520px;width:1200px;height:1200px"></div><div class="bloom ember" style="left:1500px;top:620px;width:620px;height:620px"></div></div>
-  <h2 class="rv" data-z>AI can produce the signs of emotion.<br><em>It cannot experience them.</em></h2>
-  <div class="road rv d2" data-z>
-    <div class="parts"><span class="lab">Part one: art</span><span class="lab">Part two: the mind</span></div>
-    <canvas id="band" aria-hidden="true"></canvas>
-    <ol class="stops">
-      <li><b>1</b>Can it create?</li><li><b>2</b>Can it express?</li>
-      <li><b>3</b>Can it understand?</li><li><b>4</b>Can it heal?</li><li><b>5</b>Can it love?</li>
-    </ol>
+<section class="slide s-thesis" data-speaker="1" aria-label="Thesis">
+  <h2 class="fd" data-z>AI can produce the signs of emotion.<br><em>It cannot experience them.</em></h2>
+  <div class="road fd" data-z>
+    <div class="grp a"><div class="gname">Art</div>
+      <ol><li><b>1</b>Can it create?</li><li><b>2</b>Can it express?</li></ol></div>
+    <div class="grp m"><div class="gname">The mind</div>
+      <ol><li><b>3</b>Can it understand?</li><li><b>4</b>Can it heal?</li><li><b>5</b>Can it love?</li></ol></div>
   </div>
 </section>
 
 <!-- ============ 4: Q1 ============ -->
-<section class="slide s-q1" data-mode="0" data-dim=".32" data-speaker="1" aria-label="Question 1">
-  <div class="atmo"><div class="panel" style="left:0;top:0;width:812px;height:1080px"></div><div class="bloom sun soft" style="left:1380px;top:-480px;width:900px;height:900px"></div></div>
+<section class="slide s-q1" data-speaker="1" aria-label="Question 1">
   <figure class="plate rv" data-z>
     <div class="ph" aria-hidden="true">
       <svg viewBox="0 0 300 400">
         <path d="M118 214 L80 392 L110 372 L132 398 L150 228 Z" fill="none" stroke="#1B2566" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M182 214 L220 392 L190 372 L168 398 L150 228 Z" fill="#1B2566"/>
-        <path id="ros" fill="#F1EE2E" stroke="#1B2566" stroke-width="2.5" stroke-linejoin="round" d=""/>
+        <path id="ros" fill="#b9a7ff" stroke="#1B2566" stroke-width="2.5" stroke-linejoin="round" d=""/>
         <circle cx="150" cy="150" r="86" fill="#E9E5DB" stroke="#1B2566" stroke-width="2.5"/>
         <circle cx="150" cy="150" r="74" fill="none" stroke="#1B2566" stroke-width="1"/>
         <text x="150" y="140" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="44" fill="#1B2566">First</text>
@@ -439,7 +426,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
     <img src="images/allen.jpg" alt="Théâtre D'opéra Spatial by Jason Allen" onerror="this.remove()">
   </figure>
   <div class="pcap rv d1" data-z><i>Théâtre D'opéra Spatial</i>, Jason Allen with Midjourney, 2022</div>
-  <div class="band rv"><span class="lab">first question</span><span class="lab">Part one: art</span></div>
+  <div class="band rv"><span class="lab">first question</span></div>
   <h2 class="rv d1" data-z>Can AI create art?</h2>
   <dl class="sides rv d2" data-z>
     <dt>Yes</dt>
@@ -456,8 +443,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 5: Q1 VERDICT ============ -->
-<section class="slide s-q1v" data-mode="0" data-dim=".32" data-speaker="1" aria-label="Question 1 verdict">
-  <div class="atmo"><div class="bloom sun" style="left:1060px;top:-60px;width:1100px;height:1100px"></div><div class="bloom ember" style="left:-240px;top:-240px;width:640px;height:640px"></div></div>
+<section class="slide s-q1v" data-speaker="1" aria-label="Question 1 verdict">
   <div class="doc rv" data-z>
     <div class="h"><span class="lab">US Copyright Office,</span><span class="mono">September 2023</span></div>
     <p>Registration refused for Allen's image: not enough human authorship.</p>
@@ -468,8 +454,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 6: THE VOTE ============ -->
-<section class="slide s-vote" data-mode="0" data-dim=".35" data-speaker="2" aria-label="Class vote">
-  <div class="atmo"><div class="bloom sun soft" style="left:560px;top:-700px;width:800px;height:900px"></div></div>
+<section class="slide s-vote" data-speaker="2" aria-label="Class vote">
   <h2 class="rv" data-z>Image A or image B?</h2>
   <p class="sub rv d1" data-z>Which one moves you more? Which one was made by AI?</p>
   <div class="wall rv d2" data-z>
@@ -479,27 +464,30 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 7: Q2 ============ -->
-<section class="slide s-q2" data-mode="0" data-dim=".32" data-speaker="2" aria-label="Question 2">
-  <div class="atmo"><div class="bloom sun soft" style="left:1300px;top:-560px;width:1000px;height:1000px"></div><div class="bloom ember" style="left:-260px;top:700px;width:640px;height:640px"></div></div>
-  <div class="band rv"><span class="lab">second question</span><span class="lab">Part one: art</span></div>
+<section class="slide s-q2" data-speaker="2" aria-label="Question 2">
+  <div class="band rv"><span class="lab">second question</span></div>
   <h2 class="rv d1" data-z>Can AI art express emotion?</h2>
-  <div class="ledger rv d2" data-z>
-    <div class="lrow"><div class="yn">Yes</div><ul class="c2">
+  <dl class="sides s7 rv d2" data-z>
+    <dt>Yes</dt>
+    <dd><ul>
       <li>What we feel in front of AI art is real.</li>
       <li>It gives a voice to people without the skill to draw, paint or write.</li>
-    </ul></div>
-    <div class="lrow"><div class="yn">No</div><ul class="c3">
+    </ul></dd>
+    <dt>No</dt>
+    <dd><ul>
       <li>The emotion is in the viewer, not in the machine.</li>
       <li>Students who wrote with ChatGPT felt the lowest ownership of their essays.<span class="cap">MIT Media Lab, 2025, small preprint study</span></li>
       <li>Trained on artists' work without their consent.<span class="cap">Getty Images v Stability AI, UK, 2025: still unresolved</span></li>
-    </ul></div>
-  </div>
+    </ul></dd>
+  </dl>
 </section>
 
 <!-- ============ 8: THE HINGE ============ -->
-<section class="slide s-q2v" data-mode="0" data-split="1" data-dim="1" data-speaker="2" aria-label="Question 2 verdict">
-  <div class="atmo"><div class="panel" style="left:0;top:0;width:960px;height:1080px"></div><div class="bloom ember" style="left:1500px;top:640px;width:640px;height:640px"></div></div>
+<section class="slide s-q2v" data-speaker="2" aria-label="Question 2 verdict">
   <div class="verdict rv" data-z><div class="vl"><span class="lab">Our verdict</span></div><div class="v">AI can trigger emotion.<br>It cannot express it.</div></div>
+  <svg class="gesture" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="line" pathLength="1" d="M96 668 C 150 600, 214 560, 262 610 S 300 742, 372 716 C 430 694, 420 560, 494 548 C 566 536, 590 640, 548 672 C 506 704, 470 640, 520 606 C 584 562, 660 700, 724 688 C 784 676, 790 610, 846 618 C 896 625, 922 646, 960 640 L 1824 640"/>
+  </svg>
   <div class="turn rv d2">
     <div class="t a" data-z><span class="lab">In art</span>AI speaks for us.</div>
     <div class="t b" data-z><span class="lab">In psychology</span>AI listens to us.</div>
@@ -507,9 +495,8 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 9: Q3, FACES ============ -->
-<section class="slide s-face part2" data-mode="1" data-dim=".32" data-speaker="3" aria-label="Question 3, faces">
-  <div class="atmo"><div class="bloom sun soft" style="left:1080px;top:60px;width:900px;height:900px"></div><div class="bloom ember" style="left:-260px;top:-260px;width:620px;height:620px"></div></div>
-  <div class="band rv"><span class="lab">third question</span><span class="lab">Part two: the mind</span></div>
+<section class="slide s-face part2" data-speaker="3" aria-label="Question 3, faces">
+  <div class="band rv"><span class="lab">third question</span></div>
   <h2 class="rv d1" data-z>Can AI understand us?</h2>
   <div class="txt rv d2" data-z>
     <p>Emotion AI claims to read feelings from faces. It is used in hiring, call centres and schools.</p>
@@ -534,9 +521,8 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 10: Q3, NUMBERS ============ -->
-<section class="slide s-nums part2" data-mode="1" data-dim=".32" data-speaker="3" aria-label="Question 3, words">
-  <div class="atmo"><div class="bloom sun soft" style="left:-300px;top:-560px;width:1100px;height:1100px"></div><div class="bloom ember" style="left:1520px;top:680px;width:620px;height:620px"></div></div>
-  <div class="band rv"><span class="lab">third question</span><span class="lab">Part two: the mind</span></div>
+<section class="slide s-nums part2" data-speaker="3" aria-label="Question 3, words">
+  <div class="band rv"><span class="lab">third question</span></div>
   <h2 class="rv d1" data-z>But it sounds like it does.</h2>
   <div class="stats rv d2" data-z>
     <div class="grp g1">
@@ -557,17 +543,16 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 11: THE CHINESE ROOM ============ -->
-<section class="slide s-room part2" data-mode="1" data-dim=".32" data-speaker="3" aria-label="Chinese Room">
-  <div class="atmo"><div class="bloom sun soft" style="left:40px;top:60px;width:900px;height:900px"></div></div>
+<section class="slide s-room part2" data-speaker="3" aria-label="Chinese Room">
   <svg class="room rv" data-z viewBox="0 30 720 520" aria-label="A closed room with a person and a rule book; paper passes in and out through two slots">
     <path class="w" d="M180 270 V70 H520 V270 M520 330 V420 H180 V330"/>
     <circle class="th" cx="350" cy="168" r="30"/>
     <path class="th" d="M300 300 Q 304 222 350 214 Q 396 222 400 300"/>
     <path class="th" d="M250 300 H450"/>
-    <path class="th" d="M300 300 L 350 288 L 400 300 L 400 280 L 350 268 L 300 280 Z" fill="#F1EE2E"/>
+    <path class="th" d="M300 300 L 350 288 L 400 300 L 400 280 L 350 268 L 300 280 Z" fill="#b9a7ff"/>
     <text x="350" y="352" text-anchor="middle" font-size="24">rule book</text>
-    <g class="paper-in"><rect x="76" y="278" width="104" height="44" fill="#F3F0E8" stroke="#1B2566" stroke-width="2"/><text x="128" y="309" text-anchor="middle" font-size="24">你好吗</text></g>
-    <g class="paper-out"><rect x="520" y="278" width="104" height="44" fill="#F1EE2E" stroke="#1B2566" stroke-width="2"/><text x="572" y="309" text-anchor="middle" font-size="24">我很好</text></g>
+    <g class="paper-in"><rect x="50" y="278" width="104" height="44" fill="#F3F0E8" stroke="#1B2566" stroke-width="2"/><text x="102" y="309" text-anchor="middle" font-size="24">你好吗</text></g>
+    <g class="paper-out"><rect x="546" y="278" width="104" height="44" fill="#b9a7ff" stroke="#1B2566" stroke-width="2"/><text x="598" y="309" text-anchor="middle" font-size="24">我很好</text></g>
     <text x="350" y="500" text-anchor="middle" font-size="24">Searle, 1980</text>
   </svg>
   <div class="txt rv d1" data-z>
@@ -579,9 +564,8 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 12: Q4, THE CASE FOR ============ -->
-<section class="slide s-for part2" data-mode="1" data-dim=".32" data-speaker="4" aria-label="Question 4, the case for">
-  <div class="atmo"><div class="bloom sun soft" style="left:1100px;top:-200px;width:1000px;height:1000px"></div><div class="bloom ember" style="left:-260px;top:700px;width:620px;height:620px"></div></div>
-  <div class="band rv"><span class="lab">fourth question</span><span class="lab">Part two: the mind</span></div>
+<section class="slide s-for part2" data-speaker="4" aria-label="Question 4, the case for">
+  <div class="band rv"><span class="lab">fourth question</span></div>
   <h2 class="rv d1" data-z>Can AI be your therapist?</h2>
   <ul class="rv d2" data-z>
     <li>Available at 3 a.m. No waiting list, no judgement.</li>
@@ -592,9 +576,8 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 13: Q4, WHAT IS MISSING ============ -->
-<section class="slide s-against part2" data-mode="1" data-dim=".32" data-speaker="4" aria-label="Question 4, the case against">
-  <div class="atmo"><div class="bloom sun soft" style="left:1100px;top:-160px;width:1000px;height:1000px"></div><div class="bloom ember" style="left:-260px;top:-260px;width:620px;height:620px"></div></div>
-  <div class="band rv"><span class="lab">fourth question</span><span class="lab">Part two: the mind</span></div>
+<section class="slide s-against part2" data-speaker="4" aria-label="Question 4, the case against">
+  <div class="band rv"><span class="lab">fourth question</span></div>
   <h2 class="rv d1" data-z>What is missing</h2>
   <ul class="rv d2" data-z>
     <li>No accountability, no professional confidentiality, no crisis care.</li>
@@ -617,8 +600,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 14: Q5, COMPANIONS ============ -->
-<section class="slide s-comp part2" data-mode="1" data-dim=".32" data-speaker="5" aria-label="Question 5, companions">
-  <div class="atmo"><div class="bloom sun" style="left:-120px;top:120px;width:1000px;height:1000px"></div><div class="bloom ember" style="left:1500px;top:-200px;width:620px;height:620px"></div></div>
+<section class="slide s-comp part2" data-speaker="5" aria-label="Question 5, companions">
   <div class="phone rv" data-z aria-label="A companion app conversation">
     <div class="name lab">your companion</div>
     <div class="bub u">Good morning. Did you miss me?</div>
@@ -628,7 +610,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
     <div class="bub u">Hey, it's me. Are you there?</div>
     <div class="bub cold">Hello! How can I help you today?</div>
   </div>
-  <div class="band rv" style="left:860px"><span class="lab">fifth question</span><span class="lab">Part two: the mind</span></div>
+  <div class="band rv" style="left:860px"><span class="lab">fifth question</span></div>
   <h2 class="rv d1" data-z>Can AI love you back?</h2>
   <div class="sides2 rv d2" data-z>
     <div class="side"><h3>The bond is real</h3><ul>
@@ -643,9 +625,8 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 15: AFFECTION IS A SETTING ============ -->
-<section class="slide s-design part2" data-mode="1" data-dim=".32" data-speaker="5" aria-label="Affection by design">
-  <div class="atmo"><div class="bloom sun" style="left:-240px;top:200px;width:1100px;height:1100px"></div><div class="bloom ember" style="left:1500px;top:-220px;width:620px;height:620px"></div></div>
-  <div class="band rv"><span class="lab">fifth question</span><span class="lab">Part two: the mind</span></div>
+<section class="slide s-design part2" data-speaker="5" aria-label="Affection by design">
+  <div class="band rv"><span class="lab">fifth question</span></div>
   <h2 class="rv d1" data-z>Its affection is a setting.</h2>
   <div class="setting rv d2" data-z aria-label="An imaginary settings panel">
     <div class="lab">Companion settings</div>
@@ -661,9 +642,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 16: CLOSING ============ -->
-<section class="slide s-end" data-mode="0" data-dim="1" data-speaker="5" aria-label="Conclusion">
-  <div class="atmo"><div class="bloom sun" style="left:620px;top:420px;width:1500px;height:1300px"></div><div class="bloom ember" style="left:-240px;top:-260px;width:700px;height:700px"></div>
-    <div class="tile" style="left:1632px;top:120px;width:192px;height:240px;opacity:.35"></div></div>
+<section class="slide s-end" data-speaker="5" aria-label="Conclusion">
   <div class="band rv"><span class="lab" data-z>What we found</span><span class="lab">Five verdicts</span></div>
   <ol class="five">
     <li><span class="lab" data-z>create</span><span class="x" data-z>It makes artworks, not art.</span></li>
@@ -679,9 +658,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 </section>
 
 <!-- ============ 17: COLOPHON ============ -->
-<section class="slide s-src" data-mode="0" data-dim=".35" data-speaker="5" aria-label="Sources">
-  <div class="atmo"><div class="bloom sun" style="left:-280px;top:-560px;width:1300px;height:1100px"></div><div class="bloom ember" style="left:1540px;top:-200px;width:600px;height:600px"></div>
-    <div class="tile" style="left:1440px;top:120px;width:384px;height:200px;opacity:.4"></div></div>
+<section class="slide s-src" data-speaker="5" aria-label="Sources">
   <div class="thanks rv" data-z>Thank you</div>
   <div class="srcs rv d2" data-z>
     <div class="lab">Sources</div>
@@ -706,7 +683,7 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 
 <!-- persistent chrome -->
 <div class="hint" id="hint">← / → · F full screen</div>
-<div class="foot" id="chrome"><span class="lab" id="who"></span><span id="count"></span></div>
+<div class="foot" id="chrome"><span id="count"></span></div>
 </main>
 </div>
 
@@ -714,133 +691,21 @@ button.nav:focus-visible{outline:2px solid var(--ink);outline-offset:-8px}
 <button class="nav next" aria-label="Next slide"></button>
 
 <script>
-/* ===========================================
-   SPEAKERS: edit these names before presenting.
-   =========================================== */
-const SPEAKERS = {1:"Speaker 1", 2:"Speaker 2", 3:"Speaker 3", 4:"Speaker 4", 5:"Mayssam Hergli"};
-
 const stage = document.getElementById('deckStage');
 const slides = [...document.querySelectorAll('.slide')];
-const who = document.getElementById('who'), count = document.getElementById('count');
+const count = document.getElementById('count');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cur = 0, scale = 1, offX = 0, offY = 0;
+let cur = 0, scale = 1;
 
 /* ===========================================
    STAGE SCALING: fixed 1920x1080, letterboxed to any window
    =========================================== */
 function fit(){
   scale = Math.min(innerWidth/1920, innerHeight/1080);
-  offX = (innerWidth - 1920*scale)/2; offY = (innerHeight - 1080*scale)/2;
-  stage.style.transform = `translate(${offX}px,${offY}px) scale(${scale})`;
+  const x = (innerWidth - 1920*scale)/2, y = (innerHeight - 1080*scale)/2;
+  stage.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
 }
 addEventListener('resize', fit); fit();
-
-/* small seeded random, so the drawn pieces look the same every time */
-function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-
-/* ===========================================
-   GENERATIVE FIELD: brushstrokes (art) that become pixels (the mind).
-   One transparent canvas, moved into the active slide above its
-   blooms and below its text. Trails fade with destination-out.
-   =========================================== */
-const cv = document.getElementById('field'), cx = cv.getContext('2d');
-const INK = '27,37,102';
-const field = {mode:0, target:0, dim:1, dimT:1, split:0, splitT:0};
-let K = 1, P = [], zones = [];
-function resize(){
-  K = Math.min(2, Math.max(.75, scale*(devicePixelRatio||1)));
-  cv.width = Math.round(1920*K); cv.height = Math.round(1080*K);
-  cx.setTransform(K,0,0,K,0,0);
-  const r = rng(7); P = [];
-  for(let i=0;i<450;i++) P.push({x:r()*1920, y:r()*1080, s:.6+r()*1.1, w:r(), i, life:r()*240});
-  computeZones();
-}
-const ang = (x,y,t)=> (Math.sin(x*.0011+t*.00007)+Math.cos(y*.0016-t*.00005))*.45;
-/* text keeps a quiet zone; the field thins out softly around it */
-function computeZones(){
-  const s = slides[cur]; if(!s) return;
-  const sr = stage.getBoundingClientRect(), pad = 12;
-  zones = [...s.querySelectorAll('[data-z]'), document.getElementById('chrome')]
-    .map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0)
-    .map(r=>[(r.left-sr.left)/scale-pad,(r.top-sr.top)/scale-pad,(r.right-sr.left)/scale+pad,(r.bottom-sr.top)/scale+pad]);
-}
-function zoneFactor(x,y,f){
-  let d = 1e9;
-  for(const z of zones){
-    const dx = Math.max(z[0]-x,0,x-z[2]), dy = Math.max(z[1]-y,0,y-z[3]);
-    if(dx===0 && dy===0) return 0;
-    const h = Math.hypot(dx,dy); if(h<d) d = h;
-  }
-  const k = Math.min(1, d/f); return k*k*(3-2*k);
-}
-const smooth = (a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
-function tick(t){
-  const k = reduce ? 1 : .035;
-  field.mode += (field.target-field.mode)*k;
-  field.dim  += (field.dimT-field.dim)*(reduce?1:.05);
-  field.split+= (field.splitT-field.split)*k;
-  const m0 = field.mode, sp = field.split, hero = field.dim > .9;
-  cx.globalCompositeOperation = 'destination-out';
-  cx.fillStyle = `rgba(0,0,0,${(hero?.05:.08) + m0*.14})`; cx.fillRect(0,0,1920,1080);
-  cx.fillStyle = 'rgba(0,0,0,.12)'; for(const z of zones) cx.fillRect(z[0],z[1],z[2]-z[0],z[3]-z[1]);
-  cx.globalCompositeOperation = 'source-over';
-  const cell = 12, fz = hero ? 120 : 160, floor = 0;
-  for(const p of P){
-    let m = m0;
-    if(sp > .001) m = m*(1-sp) + sp*smooth(900, 1020, p.x);
-    const a = ang(p.x,p.y,t), v = p.s*(1-m*.75);
-    const nx = p.x+Math.cos(a)*v, ny = p.y+Math.sin(a)*v;
-    const zf = floor + (1-floor)*zoneFactor(nx,ny,fz);
-    if(zf > .01 && (zf > .999 || Math.random() < zf*zf)){
-      const al = field.dim*zf;
-      if(m < .98){
-        cx.strokeStyle = `rgba(${INK},${.42*(1-m)*al})`;
-        cx.lineWidth = 1.2 + p.w*.6; cx.lineCap = 'round';
-        cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(nx,ny); cx.stroke();
-      }
-      if(m > .02){
-        cx.fillStyle = `rgba(${INK},${.4*m*al})`;
-        cx.fillRect(Math.floor(nx/cell)*cell+2, Math.floor(ny/cell)*cell+2, cell-4, cell-4);
-      }
-    }
-    p.x = nx; p.y = ny;
-    if(--p.life < 0 || nx<0||nx>1920||ny<0||ny>1080){ p.x=Math.random()*1920; p.y=Math.random()*1080; p.life=140+Math.random()*220; }
-  }
-  if(!reduce) requestAnimationFrame(tick);
-}
-function staticFrame(){ cx.clearRect(0,0,1920,1080); for(let i=0;i<150;i++) tick(i*16); }
-addEventListener('resize', ()=>{ fit(); resize(); if(reduce) staticFrame(); });
-resize();
-if(!reduce) requestAnimationFrame(tick);
-
-/* ===========================================
-   SLIDE 3: roadmap band, a brushstroke that breaks into pixels
-   =========================================== */
-(function drawBand(){
-  const c = document.getElementById('band'), d = 2, Wb = 1728, Hb = 110;
-  c.width = Wb*d; c.height = Hb*d;
-  const g = c.getContext('2d'), r = rng(11); g.scale(d,d);
-  const warm = ['27,37,102','27,37,102','226,107,74','60,70,130'];
-  const split = 691;
-  g.fillStyle = 'rgba(241,238,46,.9)'; g.fillRect(0, 14, split+40, 82);
-  for(let b=0;b<64;b++){
-    const y = 18 + b*(74/64) + (r()-.5)*3, x0 = r()*30, x1 = split - 90 + r()*150;
-    g.strokeStyle = `rgba(${warm[Math.floor(r()*warm.length)]},${.35+r()*.5})`;
-    g.lineWidth = 1 + r()*2.6; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(x0,y); g.bezierCurveTo(x0+200,y+(r()-.5)*8,x1-200,y+(r()-.5)*10,x1,y+(r()-.5)*6); g.stroke();
-  }
-  const cs = 18, gap = 3;
-  for(let x=split-30; x<Wb; x+=cs){
-    for(let y=14; y<96; y+=cs){
-      const t = (x-split+30)/(Wb-split);
-      if(r() > .5 + Math.min(t*3,1)*.42) continue;
-      const lit = r() < .28;
-      g.fillStyle = lit ? 'rgba(241,238,46,1)' : `rgba(27,37,102,${.55+r()*.45})`;
-      g.fillRect(x, y, cs-gap, cs-gap);
-      if(lit){ g.strokeStyle = 'rgba(27,37,102,1)'; g.lineWidth = 1; g.strokeRect(x+.5, y+.5, cs-gap-1, cs-gap-1); }
-    }
-  }
-})();
 
 /* SLIDE 4 fallback: a fair rosette */
 (function(){
@@ -895,21 +760,15 @@ function go(n){
   cur = n;
   const s = slides[cur];
   s.classList.add('active');
-  const atmo = s.querySelector('.atmo');
-  atmo ? atmo.after(cv) : s.prepend(cv);
-  field.target = parseFloat(s.dataset.mode||0);
-  field.dimT = parseFloat(s.dataset.dim||1);
-  field.splitT = parseFloat(s.dataset.split||0);
-  who.textContent = SPEAKERS[s.dataset.speaker] || '';
   count.textContent = `${String(cur+1).padStart(2,'0')} / ${slides.length}`;
   readings(s.classList.contains('s-face'));
   typeEliza(s.classList.contains('s-for'));
   waffles(s.classList.contains('s-nums'));
   history.replaceState(null,'','#'+(cur+1));
-  computeZones(); setTimeout(computeZones, 1000);
-  if(reduce) staticFrame();
 }
 document.addEventListener('keydown', e=>{
+  /* presenting with the keyboard: drop any focus box left by an accidental Tab */
+  if(e.key !== 'Tab' && document.activeElement && document.activeElement.matches('button.nav')){ document.activeElement.blur(); document.body.classList.remove('kbd'); }
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); go(cur+1); }
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); go(cur-1); }
   else if(e.key==='Home') go(0);
@@ -918,13 +777,16 @@ document.addEventListener('keydown', e=>{
   else if(e.key==='r'||e.key==='R'){ if(cur===5 && document.getElementById('figA').className){ go(15); } else { revealVote(); go(5); } }
   document.getElementById('hint').style.opacity = 0;
 });
-document.querySelector('.nav.prev').onclick = ()=>go(cur-1);
-document.querySelector('.nav.next').onclick = ()=>go(cur+1);
+document.querySelectorAll('button.nav').forEach(b=>{ b.addEventListener('mousedown', e=>e.preventDefault()); });
+document.querySelector('.nav.prev').onclick = e=>{ e.currentTarget.blur(); go(cur-1); };
+document.querySelector('.nav.next').onclick = e=>{ e.currentTarget.blur(); go(cur+1); };
+/* focus outlines only after the Tab key is used */
+addEventListener('keydown', e=>{ if(e.key==='Tab') document.body.classList.add('kbd'); });
+addEventListener('mousedown', ()=>document.body.classList.remove('kbd'));
 let tx=null;
 addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; }, {passive:true});
 addEventListener('touchend', e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1)); tx=null; });
 setTimeout(()=>document.getElementById('hint').style.opacity=0, 6000);
-document.fonts && document.fonts.ready.then(computeZones);
 
 const start = parseInt(location.hash.slice(1));
 go(isNaN(start) ? 0 : start-1);
