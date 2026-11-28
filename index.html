@@ -24,6 +24,7 @@
 :root{
   --paper:#E9E5DB; --paper-deep:#DCD6C4; --sheet:#F3F0E8;
   --lav:#b9a7ff; --lav-ink:#6b4fd8; --lav-tint:rgba(185,167,255,.32);
+  --apr:#F4B393; --apr-ink:#A3462A; --apr-tint:rgba(244,179,147,.38);
   --ink:#1B2566; --ink-soft:rgba(27,37,102,.2);
   --serif:"Instrument Serif", Georgia, serif;
   --label:"Archivo", "Helvetica Neue", sans-serif;
@@ -95,6 +96,22 @@ button.nav.next{right:0;cursor:e-resize}
 button.nav{outline:none}
 body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offset:-8px}
 
+/* ===========================================
+   COLOUR SHAPES: flat discs and fields, behind the text
+   =========================================== */
+.disc{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:multiply;opacity:0;transform:scale(.94);transition:opacity 1.2s ease, transform 1.4s cubic-bezier(.16,1,.3,1)}
+.slide.active .disc{opacity:1;transform:none}
+.disc.lav{background:var(--lav)} .disc.apr{background:var(--apr)}
+.disc.lt{background:var(--lav-tint)} .disc.at{background:var(--apr-tint)}
+.field{position:absolute;top:0;bottom:0;pointer-events:none}
+/* question number chip in the header band */
+.qn{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;margin-right:20px;vertical-align:middle;
+  font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;letter-spacing:0;text-transform:none;color:var(--ink)}
+.qn.apr{background:var(--apr)} .qn.lav{background:var(--lav)}
+.band{align-items:center}
+/* part one verdicts speak in apricot, part two in lavender */
+.part1 .verdict .vl{color:var(--apr-ink)} .part1 .verdict .vl::after{background:var(--apr-ink)}
+
 /* entrance motion (one orchestrated reveal per slide) */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1)}
 .slide.active .rv{opacity:1;transform:none}
@@ -132,6 +149,8 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 .road li{font-size:40px;line-height:1.15}
 .road li b{display:block;font-family:var(--serif);font-weight:400;font-size:150px;line-height:.8;letter-spacing:-.03em;margin-bottom:18px}
 .road .grp.m{padding-left:56px;border-left:1px solid var(--ink-soft)}
+.road .grp.a .gname,.road .grp.a li b{color:var(--apr-ink)}
+.road .grp.m .gname,.road .grp.m li b{color:var(--lav-ink)}
 /* gentle fade only, no movement */
 .fd{opacity:0;transition:opacity 1.2s ease}
 .slide.active .fd{opacity:1}
@@ -140,7 +159,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 /* ===========================================
    SLIDE 4: Q1, image on a yellow panel
    =========================================== */
-.s-q1 .plate{left:96px;top:150px;width:620px;height:690px;background:var(--paper-deep);overflow:hidden}
+.s-q1 .plate{left:96px;top:150px;width:620px;height:690px;background:var(--apr-tint);overflow:hidden}
 .s-q1 .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;max-height:none}
 .s-q1 .plate .ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:34px;text-align:center;border:1px solid var(--ink)}
 .s-q1 .plate .ph svg{width:300px;height:400px}
@@ -375,6 +394,8 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 1: COVER ============ -->
 <section class="slide s-title" data-speaker="1" aria-label="Title">
+  <div class="disc lav" style="left:1330px;top:420px;width:800px;height:800px"></div>
+  <div class="disc apr" style="left:1500px;top:96px;width:250px;height:250px;transition-delay:.25s"></div>
   <div class="t1 rv d1" data-z>AI is Artifact</div>
   <div class="t2 rv d2" data-z>Emotion is Art</div>
   <div class="sub rv d4" data-z>Can a machine create, understand, or love?</div>
@@ -382,15 +403,16 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 2: HOOK ============ -->
 <section class="slide s-hook" data-speaker="1" aria-label="Hook">
+  <div class="disc at" style="left:-180px;top:640px;width:560px;height:560px"></div>
   <h2 class="rv" data-z>Has something ever moved you before you knew <em>who made it?</em></h2>
   <div class="dict rv d2" data-z>
     <div class="entry">
-      <div class="word">artifact</div>
+      <div class="word" style="color:var(--lav-ink)">artifact</div>
       <div class="meta"><span class="pron">/ˈɑː.tɪ.fækt/</span><span class="lab">noun</span></div>
       <p>Something made by humans. A tool.</p>
     </div>
     <div class="entry">
-      <div class="word">art</div>
+      <div class="word" style="color:var(--apr-ink)">art</div>
       <div class="meta"><span class="pron">/ɑːt/</span><span class="lab">noun</span></div>
       <p>Human emotion, given a form and shared with someone else.</p>
     </div>
@@ -409,7 +431,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 </section>
 
 <!-- ============ 4: Q1 ============ -->
-<section class="slide s-q1" data-speaker="1" aria-label="Question 1">
+<section class="slide s-q1 part1" data-speaker="1" aria-label="Question 1">
   <figure class="plate rv" data-z>
     <div class="ph" aria-hidden="true">
       <svg viewBox="0 0 300 400">
@@ -426,7 +448,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
     <img src="images/allen.jpg" alt="Théâtre D'opéra Spatial by Jason Allen" onerror="this.remove()">
   </figure>
   <div class="pcap rv d1" data-z><i>Théâtre D'opéra Spatial</i>, Jason Allen with Midjourney, 2022</div>
-  <div class="band rv"><span class="lab">first question</span></div>
+  <div class="band rv"><span class="lab"><span class="qn apr">1</span>first question</span></div>
   <h2 class="rv d1" data-z>Can AI create art?</h2>
   <dl class="sides rv d2" data-z>
     <dt>Yes</dt>
@@ -443,7 +465,8 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 </section>
 
 <!-- ============ 5: Q1 VERDICT ============ -->
-<section class="slide s-q1v" data-speaker="1" aria-label="Question 1 verdict">
+<section class="slide s-q1v part1" data-speaker="1" aria-label="Question 1 verdict">
+  <div class="disc apr" style="left:40px;top:150px;width:700px;height:700px"></div>
   <div class="doc rv" data-z>
     <div class="h"><span class="lab">US Copyright Office,</span><span class="mono">September 2023</span></div>
     <p>Registration refused for Allen's image: not enough human authorship.</p>
@@ -464,8 +487,8 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 </section>
 
 <!-- ============ 7: Q2 ============ -->
-<section class="slide s-q2" data-speaker="2" aria-label="Question 2">
-  <div class="band rv"><span class="lab">second question</span></div>
+<section class="slide s-q2 part1" data-speaker="2" aria-label="Question 2">
+  <div class="band rv"><span class="lab"><span class="qn apr">2</span>second question</span></div>
   <h2 class="rv d1" data-z>Can AI art express emotion?</h2>
   <dl class="sides s7 rv d2" data-z>
     <dt>Yes</dt>
@@ -483,7 +506,9 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 </section>
 
 <!-- ============ 8: THE HINGE ============ -->
-<section class="slide s-q2v" data-speaker="2" aria-label="Question 2 verdict">
+<section class="slide s-q2v part1" data-speaker="2" aria-label="Question 2 verdict">
+  <div class="field" style="left:0;width:960px;background:var(--apr-tint)"></div>
+  <div class="field" style="left:960px;width:960px;background:var(--lav-tint)"></div>
   <div class="verdict rv" data-z><div class="vl"><span class="lab">Our verdict</span></div><div class="v">AI can trigger emotion.<br>It cannot express it.</div></div>
   <svg class="gesture" viewBox="0 0 1920 1080" aria-hidden="true">
     <path class="line" pathLength="1" d="M96 668 C 150 600, 214 560, 262 610 S 300 742, 372 716 C 430 694, 420 560, 494 548 C 566 536, 590 640, 548 672 C 506 704, 470 640, 520 606 C 584 562, 660 700, 724 688 C 784 676, 790 610, 846 618 C 896 625, 922 646, 960 640 L 1824 640"/>
@@ -496,7 +521,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 9: Q3, FACES ============ -->
 <section class="slide s-face part2" data-speaker="3" aria-label="Question 3, faces">
-  <div class="band rv"><span class="lab">third question</span></div>
+  <div class="band rv"><span class="lab"><span class="qn lav">3</span>third question</span></div>
   <h2 class="rv d1" data-z>Can AI understand us?</h2>
   <div class="txt rv d2" data-z>
     <p>Emotion AI claims to read feelings from faces. It is used in hiring, call centres and schools.</p>
@@ -522,7 +547,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 10: Q3, NUMBERS ============ -->
 <section class="slide s-nums part2" data-speaker="3" aria-label="Question 3, words">
-  <div class="band rv"><span class="lab">third question</span></div>
+  <div class="band rv"><span class="lab"><span class="qn lav">3</span>third question</span></div>
   <h2 class="rv d1" data-z>But it sounds like it does.</h2>
   <div class="stats rv d2" data-z>
     <div class="grp g1">
@@ -544,6 +569,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 11: THE CHINESE ROOM ============ -->
 <section class="slide s-room part2" data-speaker="3" aria-label="Chinese Room">
+  <div class="disc lt" style="left:180px;top:170px;width:620px;height:620px"></div>
   <svg class="room rv" data-z viewBox="0 30 720 520" aria-label="A closed room with a person and a rule book; paper passes in and out through two slots">
     <path class="w" d="M180 270 V70 H520 V270 M520 330 V420 H180 V330"/>
     <circle class="th" cx="350" cy="168" r="30"/>
@@ -565,7 +591,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 12: Q4, THE CASE FOR ============ -->
 <section class="slide s-for part2" data-speaker="4" aria-label="Question 4, the case for">
-  <div class="band rv"><span class="lab">fourth question</span></div>
+  <div class="band rv"><span class="lab"><span class="qn lav">4</span>fourth question</span></div>
   <h2 class="rv d1" data-z>Can AI be your therapist?</h2>
   <ul class="rv d2" data-z>
     <li>Available at 3 a.m. No waiting list, no judgement.</li>
@@ -577,7 +603,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 13: Q4, WHAT IS MISSING ============ -->
 <section class="slide s-against part2" data-speaker="4" aria-label="Question 4, the case against">
-  <div class="band rv"><span class="lab">fourth question</span></div>
+  <div class="band rv"><span class="lab"><span class="qn lav">4</span>fourth question</span></div>
   <h2 class="rv d1" data-z>What is missing</h2>
   <ul class="rv d2" data-z>
     <li>No accountability, no professional confidentiality, no crisis care.</li>
@@ -601,6 +627,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 14: Q5, COMPANIONS ============ -->
 <section class="slide s-comp part2" data-speaker="5" aria-label="Question 5, companions">
+  <div class="disc lt" style="left:40px;top:180px;width:780px;height:780px"></div>
   <div class="phone rv" data-z aria-label="A companion app conversation">
     <div class="name lab">your companion</div>
     <div class="bub u">Good morning. Did you miss me?</div>
@@ -610,7 +637,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
     <div class="bub u">Hey, it's me. Are you there?</div>
     <div class="bub cold">Hello! How can I help you today?</div>
   </div>
-  <div class="band rv" style="left:860px"><span class="lab">fifth question</span></div>
+  <div class="band rv" style="left:860px"><span class="lab"><span class="qn lav">5</span>fifth question</span></div>
   <h2 class="rv d1" data-z>Can AI love you back?</h2>
   <div class="sides2 rv d2" data-z>
     <div class="side"><h3>The bond is real</h3><ul>
@@ -626,7 +653,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 15: AFFECTION IS A SETTING ============ -->
 <section class="slide s-design part2" data-speaker="5" aria-label="Affection by design">
-  <div class="band rv"><span class="lab">fifth question</span></div>
+  <div class="band rv"><span class="lab"><span class="qn lav">5</span>fifth question</span></div>
   <h2 class="rv d1" data-z>Its affection is a setting.</h2>
   <div class="setting rv d2" data-z aria-label="An imaginary settings panel">
     <div class="lab">Companion settings</div>
@@ -643,13 +670,15 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 16: CLOSING ============ -->
 <section class="slide s-end" data-speaker="5" aria-label="Conclusion">
+  <div class="disc lav" style="left:1400px;top:680px;width:800px;height:800px"></div>
+  <div class="disc apr" style="left:1600px;top:440px;width:210px;height:210px;transition-delay:.25s"></div>
   <div class="band rv"><span class="lab" data-z>What we found</span><span class="lab">Five verdicts</span></div>
   <ol class="five">
-    <li><span class="lab" data-z>create</span><span class="x" data-z>It makes artworks, not art.</span></li>
-    <li><span class="lab" data-z>express</span><span class="x" data-z>It triggers emotion, but doesn't express it.</span></li>
-    <li><span class="lab" data-z>understand</span><span class="x" data-z>It simulates understanding.</span></li>
-    <li><span class="lab" data-z>heal</span><span class="x" data-z>It is a first step, not a therapist.</span></li>
-    <li><span class="lab" data-z>love</span><span class="x" data-z>Its affection is designed.</span></li>
+    <li><span class="lab" data-z style="color:var(--apr-ink)">create</span><span class="x" data-z>It makes artworks, not art.</span></li>
+    <li><span class="lab" data-z style="color:var(--apr-ink)">express</span><span class="x" data-z>It triggers emotion, but doesn't express it.</span></li>
+    <li><span class="lab" data-z style="color:var(--lav-ink)">understand</span><span class="x" data-z>It simulates understanding.</span></li>
+    <li><span class="lab" data-z style="color:var(--lav-ink)">heal</span><span class="x" data-z>It is a first step, not a therapist.</span></li>
+    <li><span class="lab" data-z style="color:var(--lav-ink)">love</span><span class="x" data-z>Its affection is designed.</span></li>
   </ol>
   <div class="final">
     <div class="m" data-z>The emotion is always on the human side.</div>
@@ -659,6 +688,8 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 17: COLOPHON ============ -->
 <section class="slide s-src" data-speaker="5" aria-label="Sources">
+  <div class="disc apr" style="left:1500px;top:-180px;width:560px;height:560px"></div>
+  <div class="disc lav" style="left:1380px;top:200px;width:200px;height:200px;transition-delay:.25s"></div>
   <div class="thanks rv" data-z>Thank you</div>
   <div class="srcs rv d2" data-z>
     <div class="lab">Sources</div>
