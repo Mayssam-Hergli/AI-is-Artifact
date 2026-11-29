@@ -141,20 +141,33 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 /* ===========================================
    SLIDE 3: THESIS + ROADMAP
    =========================================== */
-.s-thesis h2{left:var(--edge);top:176px;font-size:124px;line-height:.98}
+.s-thesis .lab{left:var(--edge);top:300px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.s-thesis h2{left:var(--edge);top:400px;font-size:140px;line-height:.98}
 .s-thesis h2 em{font-style:italic}
-.road{left:var(--edge);right:var(--edge);top:520px;display:grid;grid-template-columns:2fr 3fr;border-top:1px solid var(--ink);padding-top:40px}
-.road .gname{font-family:var(--serif);font-style:italic;font-size:64px;line-height:1;color:var(--lav-ink);margin-bottom:34px}
-.road ol{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:40px}
-.road li{font-size:40px;line-height:1.15}
-.road li b{display:block;font-family:var(--serif);font-weight:400;font-size:150px;line-height:.8;letter-spacing:-.03em;margin-bottom:18px}
-.road .grp.m{padding-left:56px;border-left:1px solid var(--ink-soft)}
-.road .grp.a .gname,.road .grp.a li b{color:var(--apr-ink)}
-.road .grp.m .gname,.road .grp.m li b{color:var(--lav-ink)}
+
+/* ===========================================
+   SLIDE 4: THE PLAN
+   =========================================== */
+.s-plan .intro{left:var(--edge);top:150px;width:640px}
+.s-plan .intro .lab{display:inline-block;padding-bottom:16px;border-bottom:1px solid var(--ink);margin-bottom:44px}
+.s-plan h2{font-size:124px;line-height:.95}
+.s-plan .intro p{font-size:36px;line-height:1.38;margin-top:48px;width:500px}
+.plan{left:820px;right:var(--edge);top:150px}
+.plan .grp{padding:0}
+.plan .grp + .grp{margin-top:44px}
+.plan .grp > .lab{padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.plan .grp.a > .lab{color:var(--apr-ink)}
+.plan .grp.m > .lab{color:var(--lav-ink)}
+.plan li{display:flex;align-items:center;gap:40px;height:122px;border-bottom:1px solid var(--ink-soft)}
+.plan li:last-child{border-bottom:0}
+.plan .n{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font-family:var(--serif);font-size:56px;line-height:1;color:var(--ink)}
+.plan .grp.a .n{background:var(--apr)}
+.plan .grp.m .n{background:var(--lav)}
+.plan .q{font-family:var(--serif);font-size:62px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 /* gentle fade only, no movement */
 .fd{opacity:0;transition:opacity 1.2s ease}
 .slide.active .fd{opacity:1}
-.slide.active .road.fd{transition-delay:.35s}
+.slide.active h2.fd{transition-delay:.2s}
 
 /* ===========================================
    SLIDE 4: Q1, image on a yellow panel
@@ -417,16 +430,35 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
 
 <!-- ============ 3: THESIS + ROADMAP ============ -->
 <section class="slide s-thesis" data-speaker="1" aria-label="Thesis">
+  <div class="disc at" style="left:1380px;top:560px;width:720px;height:720px"></div>
+  <div class="lab fd" data-z>Our thesis</div>
   <h2 class="fd" data-z>AI can produce the signs of emotion.<br><em>It cannot experience them.</em></h2>
-  <div class="road fd" data-z>
-    <div class="grp a"><div class="gname">Art</div>
-      <ol><li><b>1</b>Can it create?</li><li><b>2</b>Can it express?</li></ol></div>
-    <div class="grp m"><div class="gname">The mind</div>
-      <ol><li><b>3</b>Can it understand?</li><li><b>4</b>Can it heal?</li><li><b>5</b>Can it love?</li></ol></div>
+</section>
+
+<!-- ============ 4: THE PLAN ============ -->
+<section class="slide s-plan" data-speaker="1" aria-label="The plan">
+  <div class="disc lt" style="left:-220px;top:690px;width:620px;height:620px"></div>
+  <div class="intro rv" data-z>
+    <div class="lab">The plan</div>
+    <h2>Five questions,<br><em>five verdicts.</em></h2>
+    <p>For each question: both sides, then our verdict.</p>
+  </div>
+  <div class="plan" data-z>
+    <div class="grp a rv d1"><div class="lab">Art</div>
+      <ol>
+        <li><span class="n">1</span><span class="q">Can AI create art?</span></li>
+        <li><span class="n">2</span><span class="q">Can AI art express emotion?</span></li>
+      </ol></div>
+    <div class="grp m rv d3"><div class="lab">The mind</div>
+      <ol>
+        <li><span class="n">3</span><span class="q">Can AI understand our emotions?</span></li>
+        <li><span class="n">4</span><span class="q">Can AI be your therapist?</span></li>
+        <li><span class="n">5</span><span class="q">Can AI love you back?</span></li>
+      </ol></div>
   </div>
 </section>
 
-<!-- ============ 4: Q1 ============ -->
+<!-- ============ 5: Q1 ============ -->
 <section class="slide s-q1 part1" data-speaker="1" aria-label="Question 1">
   <figure class="plate rv" data-z>
     <div class="ph" aria-hidden="true">
@@ -460,7 +492,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </dl>
 </section>
 
-<!-- ============ 5: Q1 VERDICT ============ -->
+<!-- ============ 6: Q1 VERDICT ============ -->
 <section class="slide s-q1v part1" data-speaker="1" aria-label="Question 1 verdict">
   <div class="disc apr" style="left:40px;top:150px;width:700px;height:700px"></div>
   <div class="doc rv" data-z>
@@ -472,7 +504,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   <div class="verdict rv d2" data-z><div class="vl"><span class="lab">Our verdict</span></div><div class="v">AI makes artworks, not art.</div></div>
 </section>
 
-<!-- ============ 6: THE VOTE ============ -->
+<!-- ============ 7: THE VOTE ============ -->
 <section class="slide s-vote" data-speaker="2" aria-label="Class vote">
   <h2 class="rv" data-z>Image A or image B?</h2>
   <p class="sub rv d1" data-z>Which one moves you more? Which one was made by AI?</p>
@@ -482,7 +514,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </div>
 </section>
 
-<!-- ============ 7: Q2 ============ -->
+<!-- ============ 8: Q2 ============ -->
 <section class="slide s-q2 part1" data-speaker="2" aria-label="Question 2">
   <div class="band rv"><span class="lab"><span class="qn apr">2</span>second question</span></div>
   <h2 class="rv d1" data-z>Can AI art express emotion?</h2>
@@ -501,7 +533,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </dl>
 </section>
 
-<!-- ============ 8: THE HINGE ============ -->
+<!-- ============ 9: THE HINGE ============ -->
 <section class="slide s-q2v part1" data-speaker="2" aria-label="Question 2 verdict">
   <div class="field" style="left:0;width:960px;background:var(--apr-tint)"></div>
   <div class="field" style="left:960px;width:960px;background:var(--lav-tint)"></div>
@@ -515,7 +547,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </div>
 </section>
 
-<!-- ============ 9: Q3, FACES ============ -->
+<!-- ============ 10: Q3, FACES ============ -->
 <section class="slide s-face part2" data-speaker="3" aria-label="Question 3, faces">
   <div class="band rv"><span class="lab"><span class="qn lav">3</span>third question</span></div>
   <h2 class="rv d1" data-z>Can AI understand us?</h2>
@@ -541,7 +573,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </div>
 </section>
 
-<!-- ============ 10: Q3, NUMBERS ============ -->
+<!-- ============ 11: Q3, NUMBERS ============ -->
 <section class="slide s-nums part2" data-speaker="3" aria-label="Question 3, words">
   <div class="band rv"><span class="lab"><span class="qn lav">3</span>third question</span></div>
   <h2 class="rv d1" data-z>But it sounds like it does.</h2>
@@ -563,7 +595,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </div>
 </section>
 
-<!-- ============ 11: THE CHINESE ROOM ============ -->
+<!-- ============ 12: THE CHINESE ROOM ============ -->
 <section class="slide s-room part2" data-speaker="3" aria-label="Chinese Room">
   <div class="disc lt" style="left:180px;top:170px;width:620px;height:620px"></div>
   <svg class="room rv" data-z viewBox="0 30 720 520" aria-label="A closed room with a person and a rule book; paper passes in and out through two slots">
@@ -585,7 +617,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </div>
 </section>
 
-<!-- ============ 12: Q4, THE CASE FOR ============ -->
+<!-- ============ 13: Q4, THE CASE FOR ============ -->
 <section class="slide s-for part2" data-speaker="4" aria-label="Question 4, the case for">
   <div class="band rv"><span class="lab"><span class="qn lav">4</span>fourth question</span></div>
   <h2 class="rv d1" data-z>Can AI be your therapist?</h2>
@@ -597,7 +629,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   <div class="term rv d3" data-z aria-label="A 1966-style chatbot conversation"><div class="lab">ELIZA, MIT, 1966</div><span id="termText"></span><span class="cur"></span></div>
 </section>
 
-<!-- ============ 13: Q4, WHAT IS MISSING ============ -->
+<!-- ============ 14: Q4, WHAT IS MISSING ============ -->
 <section class="slide s-against part2" data-speaker="4" aria-label="Question 4, the case against">
   <div class="band rv"><span class="lab"><span class="qn lav">4</span>fourth question</span></div>
   <h2 class="rv d1" data-z>What is missing</h2>
@@ -621,7 +653,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </div>
 </section>
 
-<!-- ============ 14: Q5, COMPANIONS ============ -->
+<!-- ============ 15: Q5, COMPANIONS ============ -->
 <section class="slide s-comp part2" data-speaker="5" aria-label="Question 5, companions">
   <div class="disc lt" style="left:40px;top:180px;width:780px;height:780px"></div>
   <div class="phone rv" data-z aria-label="A companion app conversation">
@@ -647,7 +679,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </div>
 </section>
 
-<!-- ============ 15: AFFECTION IS A SETTING ============ -->
+<!-- ============ 16: AFFECTION IS A SETTING ============ -->
 <section class="slide s-design part2" data-speaker="5" aria-label="Affection by design">
   <div class="band rv"><span class="lab"><span class="qn lav">5</span>fifth question</span></div>
   <h2 class="rv d1" data-z>Its affection is a setting.</h2>
@@ -664,7 +696,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   <div class="verdict rv d4" data-z><div class="vl"><span class="lab">Our verdict</span></div><div class="v">Its love is a product decision. AI is an artifact.</div></div>
 </section>
 
-<!-- ============ 16: CLOSING ============ -->
+<!-- ============ 17: CLOSING ============ -->
 <section class="slide s-end" data-speaker="5" aria-label="Conclusion">
   <div class="disc lav" style="left:1400px;top:680px;width:800px;height:800px"></div>
   <div class="disc apr" style="left:1600px;top:440px;width:210px;height:210px;transition-delay:.25s"></div>
@@ -682,7 +714,7 @@ body.kbd button.nav:focus-visible{outline:2px solid var(--lav-ink);outline-offse
   </div>
 </section>
 
-<!-- ============ 17: COLOPHON ============ -->
+<!-- ============ 18: COLOPHON ============ -->
 <section class="slide s-src" data-speaker="5" aria-label="Thank you">
   <div class="disc apr" style="left:1500px;top:-180px;width:560px;height:560px"></div>
   <div class="disc lav" style="left:1380px;top:200px;width:200px;height:200px;transition-delay:.25s"></div>
@@ -783,7 +815,7 @@ document.addEventListener('keydown', e=>{
   else if(e.key==='Home') go(0);
   else if(e.key==='End') go(slides.length-1);
   else if(e.key==='f'||e.key==='F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-  else if(e.key==='r'||e.key==='R'){ if(cur===5 && document.getElementById('figA').className){ go(15); } else { revealVote(); go(5); } }
+  else if(e.key==='r'||e.key==='R'){ if(cur===6 && document.getElementById('figA').className){ go(16); } else { revealVote(); go(6); } }
   document.getElementById('hint').style.opacity = 0;
 });
 document.querySelectorAll('button.nav').forEach(b=>{ b.addEventListener('mousedown', e=>e.preventDefault()); });
